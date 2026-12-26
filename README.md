@@ -13,30 +13,43 @@ Specialized agents react to real events, not prompts.
 
 </div>
 
+> [!NOTE]
+> **This repository marks where Underpass AI started.** It is a record, not a
+> product. The products that came out of it are these four; everything below them
+> describes the original system as it was.
+
+| Plane | Today | What it does |
+|:--|:--|:--|
+| **Memory** | [KMP](https://github.com/underpass-ai/kmp) | Local-first agent memory that preserves what happened, when and why |
+| **Coordination** | [MADE](https://github.com/underpass-ai/made) | Durable procedures for agents and people |
+| **Execution** | [AXLR](https://github.com/underpass-ai/AXLR) | Runs the agent's model loop and tools under a policy and a budget |
+| **Bots** | [AXLR Bots](https://github.com/underpass-ai/axlr-bots) | Persistent, governed bots on your own hosts |
+
 ---
 
-### A real incident recovery, running in our cluster
+# The original system
+
+### A real incident recovery, as it ran in our cluster
 
 <img src="docs/ceremony-flow.svg" width="100%" alt="Multi-agent ceremony — animated sequence diagram"/>
 
-> *This is not a concept diagram. This is E2E test 13 — a real ceremony that
-> runs on every `helm test`. 5 agents, 14 tool invocations, 10 NATS events,
-> 6 artifacts. The tools are real. The events are real. The code compiles.*
+> *This is not a concept diagram. It was E2E test 13 — a real ceremony that
+> ran on every `helm test`. 5 agents, 14 tool invocations, 10 NATS events,
+> 6 artifacts. The tools and the events were real.*
 
 ---
 
-## What this is
+## What it was
 
-Underpass is **not** an incident bot. It is **not** an AIOps assistant.
-
-It is a platform with two product planes:
+SWE AI Fleet was **not** an incident bot, nor an AIOps assistant. It was a
+platform with two planes:
 
 | Plane | Repository | What it does |
 |-------|-----------|--------------|
-| **Memory** | Rehydration Kernel, now [KMP](https://github.com/underpass-ai/kmp) | Restores exactly the context an agent needs — runbooks, past incidents, decisions, code history — from a knowledge graph with explanatory relationships |
-| **Execution** | Underpass Runtime, now [AXLR](https://github.com/underpass-ai/AXLR) | Governs tool execution in isolated workspaces — 99 tools, policy enforcement, telemetry, adaptive recommendations |
+| **Memory** | Rehydration Kernel, later [KMP](https://github.com/underpass-ai/kmp) | Restored exactly the context an agent needs — runbooks, past incidents, decisions, code history — from a knowledge graph with explanatory relationships |
+| **Execution** | Underpass Runtime, succeeded by [AXLR](https://github.com/underpass-ai/AXLR) | Governed tool execution in isolated workspaces — 99 tools, policy enforcement, telemetry, adaptive recommendations |
 
-Together they support any operational workflow that needs **exact memory plus governed action**:
+Together they supported any operational workflow that needs **exact memory plus governed action**:
 
 - Incident recovery
 - Deploy verification
@@ -45,9 +58,9 @@ Together they support any operational workflow that needs **exact memory plus go
 - Queue or database recovery
 - Infrastructure stabilization
 
-The incident demo is the first proof point, not the boundary of the product.
+The incident demo was the first proof point.
 
-## How it works
+## How it worked
 
 ```
 Observability alert fires
@@ -127,9 +140,9 @@ drowning in 6,000 tokens of noise.
 
 </details>
 
-## Status
+## Status then
 
-The core infrastructure is deployed and validated:
+The core infrastructure was deployed and validated:
 
 - **15 runtime E2E tests** + **4 kernel E2E tests** via `helm test`
 - Full mTLS across all transports
@@ -137,11 +150,8 @@ The core infrastructure is deployed and validated:
 - K8s workspace backend with runner pods (6 profiles: base → toolchains → fat)
 - Incident demo running end-to-end: alert → rehydrate → patch → test → validate
 
-Agent coordination protocols and incident packs are being developed
-internally. Components ship to the public repositories as they mature.
-
 <details>
-<summary>What's shipping and what's next</summary>
+<summary>What had shipped and what was planned</summary>
 
 <br/>
 
@@ -152,7 +162,7 @@ internally. Components ship to the public repositories as they mature.
 - Context rehydration with explanatory graph relationships
 - Full mTLS, Helm charts, CI/CD automation
 
-**In development** (internal):
+**Planned then:**
 - Incident packs: event-driven scenarios with preflight + oracle verification
 - Agent coordination protocols (diagnostic → repair → verify → comms)
 - Multi-workflow support beyond incidents
@@ -161,12 +171,6 @@ internally. Components ship to the public repositories as they mature.
 </details>
 
 ---
-
-## What to remember
-
-- Incident response is the first proof point, not the boundary of the product.
-- Kernel and runtime are reusable operational planes, not a one-off incident bot.
-- The demo is specific; the architecture is broader.
 
 ## Legal
 
